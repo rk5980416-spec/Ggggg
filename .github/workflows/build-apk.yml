@@ -1,0 +1,148 @@
+name: Build Masti Video APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Signed Android Release APK & AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Node Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Web Application
+        run: npm run build
+
+      - name: Prepare Android Project & Resources
+        run: node scripts/prepare-android.js
+
+      - name: Sync Capacitor Android Project
+        run: npx cap sync android
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Setup Android SDK 36 Tools & Licenses
+        run: |
+          echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --include_preview "platforms;android-36" "build-tools;36.0.0" || true
+
+      - name: Re-apply Android Config & SDK Path
+        run: node scripts/prepare-android.js
+
+
+      - name: Build Signed Release APK & AAB
+        id: build_release
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p build-output keystore-backup
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Using repository release keystore from GitHub Secrets..."
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release-keystore.jks
+            export ANDROID_KEYSTORE_FILE="$(pwd)/android/app/release-keystore.jks"
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret found — generating a signed 2048-bit Release Keystore automatically..."
+            GEN_PASS="$(openssl rand -hex 16)"
+            GEN_ALIAS="mastivideo"
+            keytool -genkeypair -noprompt \
+              -keystore android/app/release-keystore.jks \
+              -alias "$GEN_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$GEN_PASS" -keypass "$GEN_PASS" \
+              -dname "CN=Masti Video, OU=Mobile, O=Masti Video, L=India, S=India, C=IN"
+            cp android/app/release-keystore.jks keystore-backup/masti-release.jks
+            base64 -w 0 android/app/release-keystore.jks > keystore-backup/ANDROID_KEYSTORE_BASE64.txt
+            {
+              echo "ANDROID_KEYSTORE_PASSWORD=$GEN_PASS"
+              echo "ANDROID_KEY_ALIAS=$GEN_ALIAS"
+              echo "ANDROID_KEY_PASSWORD=$GEN_PASS"
+              echo "Add these 4 values (+ ANDROID_KEYSTORE_BASE64.txt) to GitHub Repo -> Settings -> Secrets and variables -> Actions so future updates keep the same signature."
+            } > keystore-backup/SECRETS_TO_SAVE.txt
+            export ANDROID_KEYSTORE_FILE="$(pwd)/android/app/release-keystore.jks"
+            export ANDROID_KEYSTORE_PASSWORD="$GEN_PASS"
+            export ANDROID_KEY_ALIAS="$GEN_ALIAS"
+            export ANDROID_KEY_PASSWORD="$GEN_PASS"
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+          echo "=== Release Keystore SHA-1 / SHA-256 (add SHA-1 to Firebase Console -> com.mastivideo.app2 for Google Sign-In) ==="
+          KEYSTORE_ALIAS_VAL="${ANDROID_KEY_ALIAS:-mastivideo}"
+          KEYTOOL_OUT="$(keytool -list -v -keystore android/app/release-keystore.jks -alias "$KEYSTORE_ALIAS_VAL" -storepass "$ANDROID_KEYSTORE_PASSWORD" 2>/dev/null || keytool -list -v -keystore android/app/release-keystore.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" 2>/dev/null || true)"
+          echo "$KEYTOOL_OUT" | grep -E "SHA1:|SHA256:" || true
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### Android Release Signing Fingerprints"
+              echo '```'
+              echo "$KEYTOOL_OUT" | grep -E "Alias name:|SHA1:|SHA256:" || echo "Could not inspect keystore"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          cd android
+          ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+          cd ..
+
+          find android/app/build/outputs/apk/release -name "*.apk" -exec cp {} build-output/Masti-Video-Release.apk \;
+          find android/app/build/outputs/bundle/release -name "*.aab" -exec cp {} build-output/Masti-Video-Release.aab \;
+          rm -f android/app/release-keystore.jks
+          if [ ! -f build-output/Masti-Video-Release.apk ]; then
+            echo "Error: Masti-Video-Release.apk was not generated"
+            exit 1
+          fi
+          ls -lh build-output/
+
+      - name: Upload Signed Release APK & AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Masti-Video-Release-Build
+          path: build-output/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Keystore Backup Artifact (Save for Future Updates)
+        if: steps.build_release.outputs.generated == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Masti-Video-Keystore-Backup-PRIVATE
+          path: keystore-backup/*
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Publish Direct Download GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        with:
+          tag_name: v1.0.2
+          name: "Masti Video Release v1.0.2"
+          body: "Signed Release APK & Play Store AAB for Masti Video v1.0.2."
+          draft: false
+          prerelease: false
+          files: build-output/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

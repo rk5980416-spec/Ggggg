@@ -1,0 +1,184 @@
+{
+  "messages": {
+    "newuser__usr_rajkali_owner": [
+      {
+        "id": "msg_1794799886018_jv88p9",
+        "clientId": "local_1794799885007_5ku9zq",
+        "conversationId": "newuser__usr_rajkali_owner",
+        "senderId": "jxnpyqytuxbovvm4zorjppwhx0u2",
+        "senderName": "surajreal31",
+        "senderAvatar": "",
+        "recipientId": "usr_rajkali_owner",
+        "recipientName": "Masti Video Official",
+        "recipientAvatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg",
+        "text": "❤️ Sent you a Dil!",
+        "createdAt": "2026-11-16T03:31:26.018Z",
+        "read": false
+      },
+      {
+        "id": "msg_1794799899337_g26zfy",
+        "clientId": "local_1794799898379_kkbiq1",
+        "conversationId": "newuser__usr_rajkali_owner",
+        "senderId": "jxnpyqytuxbovvm4zorjppwhx0u2",
+        "senderName": "surajreal31",
+        "senderAvatar": "",
+        "recipientId": "usr_rajkali_owner",
+        "recipientName": "Masti Video Official",
+        "recipientAvatar": "",
+        "text": "🔥",
+        "createdAt": "2026-11-16T03:31:39.337Z",
+        "read": false
+      }
+    ],
+    "usr_87873354__usr_rajkali_owner": [
+      {
+        "id": "msg_1796097518609_dj5jd5",
+        "clientId": "verified_award_usr_87873354",
+        "conversationId": "usr_87873354__usr_rajkali_owner",
+        "senderId": "usr_rajkali_owner",
+        "senderAliases": [
+          "usr_rajkali_owner",
+          "mastivideoofficial",
+          "rajkalikumar8789@gmail.com",
+          "ebihdxvksuz4wkhvrbi1zghpvce2"
+        ],
+        "senderName": "Masti Video Official",
+        "senderAvatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg",
+        "recipientId": "usr_87873354",
+        "recipientAliases": [
+          "usr_87873354",
+          "ipjjnd4iyse11w9ywzxbglwkjiu2",
+          "surajpurvaiya@gmail.com",
+          "surajpurvaiya"
+        ],
+        "recipientName": "@surajpurvaiya",
+        "recipientAvatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795944674696_44dbc038.jpg",
+        "text": "Badhaai ho! 🎉 Aapka account Masti Video Official dwara verify kar diya gaya hai aur aapko Blue Tick (Verified Badge) de diya gaya hai. Ab aap ek verified Masti creator hain! 🇮🇳✨",
+        "createdAt": "2026-12-01T03:58:38.609Z",
+        "read": false
+      }
+    ],
+    "jxnpyqytuxbovvm4zorjppwhx0u2__usr_rajkali_owner": [
+      {
+        "id": "msg_1796097520919_jt81n6",
+        "clientId": "verified_award_jxnpyqytuxbovvm4zorjppwhx0u2",
+        "conversationId": "jxnpyqytuxbovvm4zorjppwhx0u2__usr_rajkali_owner",
+        "senderId": "usr_rajkali_owner",
+        "senderAliases": [
+          "usr_rajkali_owner",
+          "mastivideoofficial",
+          "rajkalikumar8789@gmail.com",
+          "ebihdxvksuz4wkhvrbi1zghpvce2"
+        ],
+        "senderName": "Masti Video Official",
+        "senderAvatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg",
+        "recipientId": "jxnpyqytuxbovvm4zorjppwhx0u2",
+        "recipientAliases": [
+          "jxnpyqytuxbovvm4zorjppwhx0u2",
+          "surajreal31",
+          "surajreal31@gmail.com",
+          "usr_a34ba15e",
+          "7ptdqs9ppwdvzijsikohwetoqdh3"
+        ],
+        "recipientName": "surajreal31",
+        "recipientAvatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795862711630_a16c8c3d.jpg",
+        "text": "Badhaai ho! 🎉 Aapka account Masti Video Official dwara verify kar diya gaya hai aur aapko Blue Tick (Verified Badge) de diya gaya hai. Ab aap ek verified Masti creator hain! 🇮🇳✨",
+        "createdAt": "2026-12-01T03:58:40.919Z",
+        "read": false
+      }
+    ]
+  },
+  "conversations": {
+    "newuser__usr_rajkali_owner": {
+      "conversationId": "newuser__usr_rajkali_owner",
+      "participants": [
+        "jxnpyqytuxbovvm4zorjppwhx0u2",
+        "usr_rajkali_owner"
+      ],
+      "participantDetails": {
+        "jxnpyqytuxbovvm4zorjppwhx0u2": {
+          "name": "surajreal31",
+          "avatar": ""
+        },
+        "usr_rajkali_owner": {
+          "name": "Masti Video Official",
+          "avatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg"
+        }
+      },
+      "lastMessage": "🔥",
+      "lastMessageAt": "2026-11-16T03:31:39.337Z",
+      "lastSenderId": "jxnpyqytuxbovvm4zorjppwhx0u2"
+    },
+    "usr_87873354__usr_rajkali_owner": {
+      "conversationId": "usr_87873354__usr_rajkali_owner",
+      "participants": [
+        "usr_rajkali_owner",
+        "usr_87873354"
+      ],
+      "participantAliases": {
+        "usr_rajkali_owner": [
+          "usr_rajkali_owner",
+          "mastivideoofficial",
+          "rajkalikumar8789@gmail.com",
+          "ebihdxvksuz4wkhvrbi1zghpvce2"
+        ],
+        "usr_87873354": [
+          "usr_87873354",
+          "ipjjnd4iyse11w9ywzxbglwkjiu2",
+          "surajpurvaiya@gmail.com",
+          "surajpurvaiya"
+        ]
+      },
+      "participantDetails": {
+        "usr_rajkali_owner": {
+          "name": "Masti Video Official",
+          "avatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg"
+        },
+        "usr_87873354": {
+          "name": "@surajpurvaiya",
+          "avatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795944674696_44dbc038.jpg"
+        }
+      },
+      "lastMessage": "Badhaai ho! 🎉 Aapka account Masti Video Official dwara verify kar diya gaya hai aur aapko Blue Tick (Verified Badge) de diya gaya hai. Ab aap ek verified Masti creator hain! 🇮🇳✨",
+      "lastMessageAt": "2026-12-01T03:58:38.609Z",
+      "lastSenderId": "usr_rajkali_owner"
+    },
+    "jxnpyqytuxbovvm4zorjppwhx0u2__usr_rajkali_owner": {
+      "conversationId": "jxnpyqytuxbovvm4zorjppwhx0u2__usr_rajkali_owner",
+      "participants": [
+        "usr_rajkali_owner",
+        "jxnpyqytuxbovvm4zorjppwhx0u2"
+      ],
+      "participantAliases": {
+        "usr_rajkali_owner": [
+          "usr_rajkali_owner",
+          "mastivideoofficial",
+          "rajkalikumar8789@gmail.com",
+          "ebihdxvksuz4wkhvrbi1zghpvce2"
+        ],
+        "jxnpyqytuxbovvm4zorjppwhx0u2": [
+          "jxnpyqytuxbovvm4zorjppwhx0u2",
+          "surajreal31",
+          "surajreal31@gmail.com",
+          "usr_a34ba15e",
+          "7ptdqs9ppwdvzijsikohwetoqdh3"
+        ]
+      },
+      "participantDetails": {
+        "usr_rajkali_owner": {
+          "name": "Masti Video Official",
+          "avatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795869512566_c4e089e5.jpg"
+        },
+        "jxnpyqytuxbovvm4zorjppwhx0u2": {
+          "name": "surajreal31",
+          "avatar": "https://masti-basen.lovable.app/uploads/mb_avatar_1795862711630_a16c8c3d.jpg"
+        }
+      },
+      "lastMessage": "Badhaai ho! 🎉 Aapka account Masti Video Official dwara verify kar diya gaya hai aur aapko Blue Tick (Verified Badge) de diya gaya hai. Ab aap ek verified Masti creator hain! 🇮🇳✨",
+      "lastMessageAt": "2026-12-01T03:58:40.919Z",
+      "lastSenderId": "usr_rajkali_owner"
+    }
+  },
+  "deletedConversations": [],
+  "deletedMessages": []
+}

@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "752630587269",
+    "project_id": "masti-video-ed711",
+    "storage_bucket": "masti-video-ed711.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:752630587269:android:0512d08d3fc6b7db462eec",
+        "android_client_info": {
+          "package_name": "com.mastivideo.app2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "752630587269-gl8qj2ane8a6bkv4sdck95v4k6giqivm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mastivideo.app2",
+            "certificate_hash": "44351a644415c4e1d1c9bc8586e3d24f92edf11d"
+          }
+        },
+        {
+          "client_id": "752630587269-ngjvrtso3v36ginm9jgoel9j0m67obnq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyvtUi-gixv0puDm3v2hWCI-P3xW-Li5s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "752630587269-ngjvrtso3v36ginm9jgoel9j0m67obnq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:752630587269:android:1397de1ab8e91c0a462eec",
+        "android_client_info": {
+          "package_name": "com.mastivideo.live"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "752630587269-ngjvrtso3v36ginm9jgoel9j0m67obnq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyvtUi-gixv0puDm3v2hWCI-P3xW-Li5s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "752630587269-ngjvrtso3v36ginm9jgoel9j0m67obnq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
